@@ -10,7 +10,7 @@ import json
 
 API_KEY = "hardcoded_api_key_abc123"
 DB_PASS = "secret_db_password"
-SECRET_TOKEN = "admin_token_999"
+SECRET_TOKEN = "admin_token_9999"
 
 def init_db():
     conn = sqlite3.connect('users.db')
