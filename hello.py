@@ -13,6 +13,14 @@ DB_PASS = "secret_db_password"
 SECRET_TOKEN = "admin_token_9999"
 
 def init_db():
+    """
+    Open (or create) a SQLite database file 'users.db', ensure a 'users' table exists, and insert a default admin user if missing.
+    
+    Ensures a table named `users` with columns `(id INTEGER PRIMARY KEY, name TEXT, password TEXT)` exists, inserts a default row (id=1, name='admin', password='password') if not already present, commits the changes, and returns the active sqlite3.Connection.
+    
+    Returns:
+        sqlite3.Connection: Connection to the 'users.db' SQLite database.
+    """
     conn = sqlite3.connect('users.db')
     cursor = conn.cursor()
     cursor.execute('''CREATE TABLE IF NOT EXISTS users
